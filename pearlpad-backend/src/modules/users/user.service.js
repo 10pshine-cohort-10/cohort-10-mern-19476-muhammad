@@ -22,7 +22,7 @@ export class UserService {
             const user = await this.userRepository.createUser({
                 first_name: first_name.trim(), last_name: last_name.trim(), email: normalizedEmail, password: hashedPass
             });
-            const { password: _, is_active, ...userWithoutPassword } = user;
+            const { password: _, ...userWithoutPassword } = user;
             return userWithoutPassword;
         } catch (error) {
             if (error.code === '23505') {
@@ -40,7 +40,7 @@ export class UserService {
             validateIntegerValues(parseId, 'User ID');
             const updatedUser = await this.userRepository.updateUser(parseId, data);
             notFound(updatedUser, 'User');
-            const { password: _, is_active, ...userWithoutPassword } = updatedUser;
+            const { password: _, ...userWithoutPassword } = updatedUser;
             return userWithoutPassword;
         } catch (error) {
             throw error;

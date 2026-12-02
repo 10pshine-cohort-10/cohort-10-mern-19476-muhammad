@@ -25,7 +25,7 @@ export class UserController {
             const data = req.body;
             const user = await this.userService.updateUser(id, data);
             logger.info('User Updated!');
-            res.status(201).json({ data: UserResponseDto(user)});
+            res.status(200).json({ data: UserResponseDto(user)});
         } catch (error) {
             next(error);
         };

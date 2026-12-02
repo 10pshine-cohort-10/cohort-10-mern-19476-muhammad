@@ -34,7 +34,11 @@ const PORT = process.env.PORT || 3000;
 const startServer = async () => {
     try {
         await initDB();
-        app.listen(PORT, () => {
+        app.listen(PORT, (err) => {
+            if (err) {
+                logger.error({ err }, `Failed to bind server on port ${PORT}`);
+                process.exit(1);
+            }
             logger.info(`Server Running on port ${PORT}`);
         });
     } catch (error) {
