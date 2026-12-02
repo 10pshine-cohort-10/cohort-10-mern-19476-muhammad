@@ -1,5 +1,7 @@
+import dotenv from 'dotenv';
 import pino from 'pino';
 
+dotenv.config();
 const isDevelopment = process.env.NODE_ENV !== 'production';
 
 export const logger = pino({

@@ -4,6 +4,7 @@ import { initDB } from './config/db.config.js';
 import { httpLogger } from './middlewares/httpLogger.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { logger } from './config/logger.config.js';
+import userRouter from './routes/user.routes.js';
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 });
 
 //All app routes will be initiated over here
+app.use('/api/v1/users', userRouter);
 
 app.use((req, res, next) => {
     const safePath = req.originalUrl.split('?')[0];
@@ -32,7 +34,11 @@ const PORT = process.env.PORT || 3000;
 const startServer = async () => {
     try {
         await initDB();
-        app.listen(PORT, () => {
+        app.listen(PORT, (err) => {
+            if (err) {
+                logger.error({ err }, `Failed to bind server on port ${PORT}`);
+                process.exit(1);
+            }
             logger.info(`Server Running on port ${PORT}`);
         });
     } catch (error) {
