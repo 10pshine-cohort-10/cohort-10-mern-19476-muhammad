@@ -13,6 +13,5 @@ const authenticationController = new AuthenticationController();
 router.post('/register', validate(validateRegisterUserDto), authenticationController.registerNewUser);
 router.post('/login', validate(validateLoginRequest), loginRateLimiter, authenticationController.logIn);
 router.post('/refresh', validateRefreshTokenRequest, authenticationController.refresh);
-router.post('/logout', authMiddleware, authenticationController.logOut);
-
+router.post('/logout', authenticationController.logOut);
 export default router;

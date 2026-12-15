@@ -5,22 +5,22 @@ const readPublicKey= () =>
 
 
 export const authMiddleware = async (req, res, next) => {
-        const refreshToken = req.cookies?.refreshToken;
+        const token = req.token;
 
-        if(!refreshToken) {
-            return await res.status(403).json({ message: 'No refresh token was provided'});
+        if(!token) {
+            return await res.status(403).json({ message: 'No token was provided'});
         }
         try {
             const key = readPublicKey();
-            const decoded = jwt.verify(refreshToken, key, {
+            const decoded = jwt.verify(token, key, {
                 algorithms: ['RS256']
             });
-            if(decoded.type !== 'refresh') {
+            if(decoded.type !== 'access') {
                 return await res.status(401).json({ message: 'Invalid Token'});
             }
             req.user = decoded;
             next();
         } catch (error) {
-            return res.status(401).json( {message: 'Invalid or expired refresh token!' });
+            return res.status(401).json( {message: 'Invalid or expired token!' });
         };
     };
