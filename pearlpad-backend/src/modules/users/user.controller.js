@@ -7,13 +7,11 @@ export class UserController {
         this.userService = new UserService();
     };
 
-    createUser = async (req, res, next) => {
+    getMyProfile = async(req, res, next) => {
         try {
-            logger.info('User Registration Started');
-            const data = req.body;
-            const user = await this.userService.createUser(data);
-            logger.info({ userId: user.id, email: user.email }, 'User Registered Successfully!');
-            res.status(201).json({ data: UserResponseDto(user)});
+            const id = req.user.sub;
+            const user = await this.userService.getMyProfile(id);
+            res.status(200).json({ data: UserResponseDto(user) });
         } catch (error) {
             next(error);
         };
@@ -21,7 +19,7 @@ export class UserController {
 
     updateUser = async (req, res, next) => {
         try {
-            const { id } = req.params;
+            const id  = req.user.sub;
             const data = req.body;
             const user = await this.userService.updateUser(id, data);
             logger.info('User Updated!');
@@ -33,7 +31,7 @@ export class UserController {
 
     deleteUser = async (req, res, next) => {
         try {
-            const { id } = req. params;
+            const id = req.user.sub;
             await this.userService.deleteUser(id);
             logger.info('User Deleted Successfully!');
             res.status(200).json({ message: 'User Deletd Successfully'});
@@ -44,7 +42,7 @@ export class UserController {
 
     updatePassword = async (req, res, next) => {
         try {
-            const { id } = req.params;
+            const id = req.user.sub;
             const { currentPassword, password } = req.body;
             await this.userService.updatePassword(id, currentPassword, password);
             logger.info('Password Updated Successfully!');
