@@ -5,7 +5,11 @@ const readPublicKey= () =>
 
 
 export const authMiddleware = async (req, res, next) => {
-        const token = req.token;
+        const authHeader = req.headers.authorization;
+        if (!authHeader || !authHeader.startsWith('Bearer ')) { 
+            return res.status(401).json({ message: 'No Token provided'});
+        }
+        const token = authHeader.split(' ')[1];
 
         if(!token) {
             return await res.status(403).json({ message: 'No token was provided'});
