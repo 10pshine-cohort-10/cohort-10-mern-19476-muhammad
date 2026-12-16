@@ -4,13 +4,16 @@ import { validate } from "../middlewares/validation.middleware.js";
 import { validateCreateUserDto } from "../middlewares/users/validateCreateUserRequest.middleware.js";
 import { validateUpdateUserDto } from "../middlewares/users/validateUpdateUserRequest.middleware.js";
 import { validateUpdatePasswordDto } from "../middlewares/users/validateUpdatePasswordRequest.middleware.js";
+import { authMiddleware } from '../middlewares/auth/auth.middleware.js';
 
 const router = new Router();
 const userController = new UserController();
 
-router.post('/', validate(validateCreateUserDto), userController.createUser); // will be removed after auth integration
-router.patch('/update/:id', validate(validateUpdateUserDto), userController.updateUser);
-router.patch('/updatepass/:id', validate(validateUpdatePasswordDto), userController.updatePassword);
-router.delete('/delete/:id', userController.deleteUser);
+router.use(authMiddleware);
+
+router.get('/getMe', userController.getMyProfile);
+router.patch('/updateMe', validate(validateUpdateUserDto), userController.updateUser);
+router.patch('/updatepassMe', validate(validateUpdatePasswordDto), userController.updatePassword);
+router.delete('/deleteMe', userController.deleteUser);
 
 export default router;

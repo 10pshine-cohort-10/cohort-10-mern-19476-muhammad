@@ -15,8 +15,21 @@ export class UserService {
             return notExists(user, 'User');
         } catch (error) {
             throw error;
-        }
-    }
+        };
+    };
+
+    async getMyProfile(id) {
+        try {
+            const parseId = Number(id);
+            validateIntegerValues(parseId, 'User ID');
+            const user = await this.userRepository.getUserById(parseId);
+            notFound(user, 'User');
+            const { password: _, ...userWithoutPassword} = user;
+            return userWithoutPassword;
+        } catch (error) {
+            throw error;
+        };
+    };
 
     async createUser(data) {
         const { first_name, last_name, email, password } = data;
