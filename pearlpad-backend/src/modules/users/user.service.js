@@ -8,6 +8,16 @@ export class UserService {
         this.hashingService = new HashingService();
     };
 
+    async getByEmail(email) {
+        try {
+            const normalizedEmail = email.trim().toLowerCase();
+            const user = await this.userRepository.getUserByEmail(normalizedEmail);
+            return notExists(user, 'User');
+        } catch (error) {
+            throw error;
+        }
+    }
+
     async createUser(data) {
         const { first_name, last_name, email, password } = data;
         const normalizedEmail = email.trim().toLowerCase();
