@@ -5,7 +5,23 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        canvas: 'var(--bg-canvas)',
+        surface: 'var(--bg-surface)',
+        showcase: 'var(--bg-showcase)',
+        subtle: 'var(--border-subtle)',
+        primary: 'var(--text-primary)',
+        muted: 'var(--text-muted)',
+        accent: {
+          DEFAULT: 'var(--accent-primary)',
+          hover: 'var(--accent-hover)',
+          soft: 'var(--accent-soft)',
+        },
+        danger: 'var(--danger)',
+        success: 'var(--success)',
+      },
+    },
   },
   plugins: [],
-}
+};
