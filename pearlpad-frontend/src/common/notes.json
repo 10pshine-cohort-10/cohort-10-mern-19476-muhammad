@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Q4 Product Roadmap & Milestones",
+    "content": "Finalize core UI design system and color tokens. Complete authentication and note editor flows, then prepare beta rollout for initial users.",
+    "category": "Work",
+    "updated": "2h ago"
+  },
+  {
+    "id": 2,
+    "title": "PearlPad Design System Tokens",
+    "content": "Color palette: warm pearl canvas (#FAF9F6), white surface cards, deep slate typography, and indigo primary accents (#4F46E5) with Inter font.",
+    "category": "Ideas",
+    "updated": "3h ago"
+  },
+  {
+    "id": 3,
+    "title": "Weekly Team Sync — Action Items",
+    "content": "Reviewed sprint progress, resolved CodeRabbit security comments on password hashing and token rotation, and aligned on frontend branch strategy.",
+    "category": "Work",
+    "updated": "5h ago"
+  },
+  {
+    "id": 4,
+    "title": "Backend Architecture Checklist",
+    "content": "1. PostgreSQL connection pool with idle error handler. 2. RS256 JWT access & transactional refresh token rotation. 3. Scoped Notes CRUD endpoints.",
+    "category": "Work",
+    "updated": "Yesterday"
+  },
+  {
+    "id": 5,
+    "title": "Distributed Systems Study Notes",
+    "content": "Key concepts: consistent hashing, optimistic locking with WHERE conditions, row-level FOR UPDATE locks in PostgreSQL, and idempotent API retries.",
+    "category": "Study",
+    "updated": "2d ago"
+  },
+  {
+    "id": 6,
+    "title": "Reading List & Book Highlights",
+    "content": "1. Designing Data-Intensive Applications (Chapters 7-8). 2. Clean Architecture. 3. Web Scalability for Startup Engineers.",
+    "category": "Personal",
+    "updated": "3d ago"
+  },
+  {
+    "id": 7,
+    "title": "API Rate Limiting & Caching Ideas",
+    "content": "Explore sliding-window rate limiting on /auth/login and /auth/forgot-password endpoints to prevent brute-force attempts.",
+    "category": "Ideas",
+    "updated": "4d ago"
+  },
+  {
+    "id": 8,
+    "title": "React Axios Interceptor Pattern",
+    "content": "Keep access token in memory, attach HttpOnly refresh cookie automatically via withCredentials, and share a single refreshPromise across concurrent 401s.",
+    "category": "Study",
+    "updated": "5d ago"
+  },
+  {
+    "id": 9,
+    "title": "Weekend Grocery & Meal Prep",
+    "content": "Groceries: oats, Greek yogurt, chicken breast, spinach, olive oil, coffee beans, and fresh fruit. Prep lunches on Sunday evening.",
+    "category": "Personal",
+    "updated": "6d ago"
+  },
+  {
+    "id": 10,
+    "title": "Keyboard Shortcuts Feature Concept",
+    "content": "Add Ctrl+K quick search modal, Ctrl+N to create a new note instantly, and Esc to close the Account & Security drawer.",
+    "category": "Ideas",
+    "updated": "1w ago"
+  }
+]
