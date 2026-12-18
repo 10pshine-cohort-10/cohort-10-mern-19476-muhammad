@@ -1,9 +1,20 @@
-
+import { Outlet } from "react-router-dom"
+import { Header, Sidebar, Container } from "./components"
 function App() {
 
   return (
     <>
-      <h1 className="bg-gray-500 text-center font-bold text-3xl p-10">This is my react app</h1>
+      <div className="flex h-screen overflow-hidden">
+        <Sidebar/>
+        <div className="flex flex-col flex-1 min-w-0">
+          <Header/>
+          <main className="flex-1 overflow-auto bg-canvas">
+            <Container>
+              <Outlet/>
+            </Container>
+          </main>
+        </div>
+      </div>
     </>
   )
 }
