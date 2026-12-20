@@ -38,3 +38,8 @@ export const delay = (d) =>{
         }, d * 1000)
     });
 };
+
+export const normalizeName = (name) => {
+    const normalizedName = name[0].toUpperCase() + name.slice(1);
+    return normalizedName;
+};

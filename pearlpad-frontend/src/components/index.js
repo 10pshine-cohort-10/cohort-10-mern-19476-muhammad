@@ -7,7 +7,8 @@ import Note from "./DashBoard/Note.jsx";
 import Input from "./Input.jsx";
 import LoginComponent from "./LoginAndSignup/LoginComponent.jsx";
 import Image from "./LoginAndSignup/Image.jsx";
+import SignupComponent from './LoginAndSignup/SignupComponent.jsx';
 
 export {
-    Sidebar, Header, Logo, Button, Container, Note, Input, LoginComponent, Image
+    Sidebar, Header, Logo, Button, Container, Note, Input, LoginComponent, Image, SignupComponent
 };
