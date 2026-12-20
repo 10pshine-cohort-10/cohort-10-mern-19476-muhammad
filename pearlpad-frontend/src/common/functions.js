@@ -29,3 +29,12 @@ export const setBgColor = (cat) => {
             return 'bg-purple-100';
     };
 };
+
+
+export const delay = (d) =>{
+    return new Promise((res, rej) => {
+        setTimeout(() => {
+            res()
+        }, d * 1000)
+    });
+};
