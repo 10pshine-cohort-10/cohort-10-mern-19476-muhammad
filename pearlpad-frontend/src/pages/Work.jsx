@@ -1,0 +1,83 @@
+import { BriefcaseBusiness } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { NothingHere, Note, ErrorState } from '../components';
+import api from '../config/axios.config.js';
+import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
+
+function Work() {
+    const [notes, setNotes] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    const fetchData = useCallback(async () => {
+        setLoading(true);
+        setError(null);
+        try {
+            const notesRes = await api.get('/api/v1/notes/');
+            const fetchedNotes = Array.isArray(notesRes.data?.data) ? notesRes.data.data : [];
+            setNotes(fetchedNotes);
+        } catch (err) {
+            setError(
+                err?.response?.data?.responseMessage ||
+                err?.response?.data?.message ||
+                'Unable to load work notes. Please try again.'
+            );
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
+
+    if (loading) {
+        return <ArchiveSkeleton />;
+    }
+
+    if (error) {
+        return <ErrorState heading='Work & Projects' message={error} onRetry={fetchData} />;
+    }
+
+    const isWork = notes.filter(
+        (note) => note.category === 'Work' && note.is_archived === false && note.is_trash === false
+    );
+
+    if (isWork.length === 0) {
+        return (
+            <NothingHere
+                heading='Work & Projects'
+                nothing='No work notes yet'
+                text='Capture meeting takeaways, tasks, and project plans here.'
+            />
+        );
+    }
+
+    return (
+        <>
+            <div className='mb-4'>
+                <h1 className='text-2xl font-bold'>Work & Projects</h1>
+                <p className='text-muted text-xs mt-1'>Meeting notes, sprint plans, and action items.</p>
+            </div>
+            <div>
+                <h6 className='text-xs text-muted flex gap-2'><BriefcaseBusiness size={14} />WORK</h6>
+                <div className='grid grid-cols-3 gap-3 mt-3'>
+                    {isWork.map((note) => (
+                        <Note
+                            key={note.id}
+                            title={note.title}
+                            content={note.content_text}
+                            category={note.category}
+                            updated={`Updated at: ${normalizedDate(note.updated_at)}`}
+                            bg={setBgColor(note.category)}
+                            textColor={setTextColor(note.category)}
+                        />
+                    ))}
+                </div>
+            </div>
+        </>
+    );
+}
+
+export default Work;
