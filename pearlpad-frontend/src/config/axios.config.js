@@ -36,7 +36,7 @@ api.interceptors.response.use(
                 if (!refreshPromise) {
                     const startEpoch = getAuthEpoch();
                     const currentRefresh = axios
-                    .post(`${BASE_URL}/auth/refresh`, {}, { withCredentials: true })
+                    .post(`${BASE_URL}/api/v1/auth/refresh`, {}, { withCredentials: true })
                     .then((res) => {
                         if (getAuthEpoch() !== startEpoch) {
                             throw new Error('Session changed while token refresh was pending');

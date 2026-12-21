@@ -33,7 +33,7 @@ function LoginComponent() {
 
         try {
             const res = await api.post('api/v1/auth/login', { email: normalizedEmail, password: data.password });
-            setAccessToken(res.data.accessToken);
+            setAccessToken(res.data.data.accessToken);
             navigate('/app/dashboard');
         } catch (error) {
             setError('password', { message: error.response?.data?.message || 'Invalid Email or Password' });

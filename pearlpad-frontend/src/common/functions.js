@@ -43,3 +43,8 @@ export const normalizeName = (name) => {
     const normalizedName = name[0].toUpperCase() + name.slice(1);
     return normalizedName;
 };
+
+export const normalizedDate = (date) => {
+    const d = new Date(date);
+    return d.toLocaleDateString();
+};
