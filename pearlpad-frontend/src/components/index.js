@@ -12,7 +12,12 @@ import Image from "./LoginAndSignup/Image.jsx";
 import SignupComponent from './LoginAndSignup/SignupComponent.jsx';
 import NothingHere from "./Notes/NothingHere.jsx";
 import ErrorState from "./Notes/ErrorState.jsx";
+import Modal from "./Modals/Modal.jsx";
+import NoteEditor from "./Modals/NoteEditor.jsx";
+import NoteFormModal from "./Modals/NoteFormModal.jsx";
+import ConfirmModal from "./Modals/ConfirmModal.jsx";
+import NoteViewModal from "./Modals/NoteViewModal.jsx";
 
 export {
-    Sidebar, Header, Logo, Button, Container, Note, NoteSkeleton, DashboardSkeleton, Input, LoginComponent, Image, SignupComponent, NothingHere, ErrorState
+    Sidebar, Header, Logo, Button, Container, Note, NoteSkeleton, DashboardSkeleton, Input, LoginComponent, Image, SignupComponent, NothingHere, ErrorState, Modal, NoteEditor, NoteFormModal, ConfirmModal, NoteViewModal
 };

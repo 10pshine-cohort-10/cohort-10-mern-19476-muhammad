@@ -12,9 +12,10 @@ function NoteSkeleton({ className = '' }) {
                         <div className='h-3.5 w-3.5 bg-slate-200 rounded' />
                     </div>
                 </div>
-                <div className='mb-4 min-h-[2rem] flex flex-col justify-center gap-2'>
+                <div className='mb-4 min-h-[3rem] flex flex-col justify-center gap-2'>
                     <div className='h-3 w-full bg-slate-200 rounded' />
-                    <div className='h-3 w-4/5 bg-slate-200 rounded' />
+                    <div className='h-3 w-5/6 bg-slate-200 rounded' />
+                    <div className='h-3 w-3/5 bg-slate-200 rounded' />
                 </div>
             </div>
             <div className='mt-auto'>
