@@ -1,14 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Logo from './Logo';
 import Button from './Button';
-import { Plus, StickyNote, Pin, Archive, Trash, Dot, Settings } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
-
-const user = {
-    first_name: 'Muhammad',
-    last_name: 'Tariq',
-    email: 'tariqsohail@gmail.com'
-};
+import { Plus, StickyNote, Pin, Archive, Trash, Dot, Settings, CircleUser, LogOut } from 'lucide-react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useNotesModal } from '../context/NotesModalContext.jsx';
+import api from '../config/axios.config.js';
 
 export const getInitials = (firstName = 'User', lastName = 'Name', email = 'user@example.com') => {
     const first = firstName?.trim()?.[0] || '';
@@ -20,25 +16,79 @@ export const getInitials = (firstName = 'User', lastName = 'Name', email = 'user
     return email?.trim()?.[0]?.toUpperCase() || 'U';
 };
 
+const ROUTE_CATEGORY_MAP = {
+    '/app/work': 'Work',
+    '/app/personal': 'Personal',
+    '/app/study': 'Study',
+    '/app/ideas': 'Ideas'
+};
+
 function Sidebar() {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const notesModal = useNotesModal();
+    const [first_name, setFirstName] = useState('User');
+    const [last_name, setLastName] = useState('Name');
+    const [email, setEmail] = useState('user@mail.com');
+    const [error, setError] = useState(null);
+    const [open, setOpen] = useState(false);
+
+    const handleOpen = () => {
+        setOpen(!open);
+    };
+
+    const signOut = async () => {
+        try {
+            await api.post('/api/v1/auth/logout');  
+        } catch (error) {
+            alert(error);
+        } finally {
+            navigate('/');
+        };
+    };
+
+    const fetchData = () => {
+        const userPromise = api.get('/api/v1/users/getMe')
+        .then((userRes) => {
+            setFirstName(userRes.data.data.first_name);
+            setLastName(userRes.data.data.last_name);
+            setEmail(userRes.data.data.email);
+        })
+        .catch((err) => {
+            setError(
+                err?.response?.data?.responseMessage ||
+                err?.response?.data?.message || 'Unable to fetch user name and email. Please check your connection and try agin.'
+            );
+        });
+        Promise.allSettled([userPromise])
+    };
+
+    useEffect(() => {
+        fetchData();
+    }, []);
+
+    const handleNewNoteClick = () => {
+        const currentCategory = ROUTE_CATEGORY_MAP[location.pathname] || 'Work';
+        notesModal?.openCreateModal(currentCategory);
+    };
     const navItems = [
         {
-            to: '/dashboard',
+            to: '/app/dashboard',
             label: 'All Notes',
             icon: <StickyNote size={16} />
         },
         {
-            to: '/pinned',
+            to: '/app/pinned',
             label: 'Pinned',
             icon: <Pin size={16}/>
         },
         {
-            to: '/archive',
+            to: '/app/archive',
             label: 'Archive',
             icon: <Archive size={16}/>
         },
         {
-            to: '/trash',
+            to: '/app/trash',
             label: 'Trash',
             icon: <Trash size={16}/>
         }
@@ -46,22 +96,22 @@ function Sidebar() {
 
     const tagItems = [
         {
-            to: '/work',
+            to: '/app/work',
             label: 'Work',
             icon: <Dot size={35} color="#4082fb" />
         },
         {
-            to: '/personal',
+            to: '/app/personal',
             label: 'Personal',
             icon: <Dot size={35} color='#29b667'/>
         },
         {
-            to:'/study',
+            to:'/app/study',
             label: 'Study',
             icon: <Dot size={35} color='#a558e9'/>
         },
         {
-            to: '/ideas',
+            to: '/app/ideas',
             label: 'Ideas',
             icon: <Dot size={35} color='#f4b228'/>
         }
@@ -76,7 +126,13 @@ function Sidebar() {
             </div>
             {/* Navigation Menu*/}
             <div className='pt-6'>
-                <Button className='text-sm w-full font-sans flex items-center justify-center gap-1 hover:bg-accent-hover transition-colors duration-500'><Plus size={16}/>New Note</Button>
+                <Button
+                    type='button'
+                    onClick={handleNewNoteClick}
+                    className='text-sm w-full font-sans flex items-center justify-center gap-1 hover:bg-accent-hover transition-colors duration-500'
+                >
+                    <Plus size={16}/>New Note
+                </Button>
                 <ul className='mt-5 flex flex-col gap-1'>
                     {navItems.map((item) => (
                         <li key={item.to}>
@@ -127,18 +183,49 @@ function Sidebar() {
                     </ul>
             </div>
             {/**Email and user name */}
-            <div className='border-t border-subtle flex gap-2 pt-6'>
+            <div className='border-t border-subtle flex items-center gap-2 pt-6'>
                 <div className="w-9 h-9 rounded-full bg-accent-soft text-accent font-semibold text-sm flex items-center justify-center shrink-0">
-                {getInitials(user?.first_name, user?.last_name, user?.email)}
+                    {getInitials(first_name, last_name, email)}
                 </div>
-                <div>
-                    <h6 className='text-xs text-muted'>{user.first_name + " " + user.last_name}</h6>
-                    <p className='text-xs text-muted'>{user.email}</p>
+                <div className='flex-1 min-w-0'>
+                    <h6
+                        title={`${first_name} ${last_name}`}
+                        className='text-xs font-medium text-primary truncate'
+                    >
+                        {first_name + " " + last_name}
+                    </h6>
+                    <p title={email} className='text-xs text-muted truncate'>
+                        {email}
+                    </p>
                 </div>
-                <div className='text-muted'>
-                    <Button bgColor='bg-transparent' textColor='text-muted' className='!p-0 mt-2 ml-2 hover:text-indigo-600 duration-500'>
+                <div className='text-muted shrink-0'>
+                    <Button
+                        onClick={handleOpen}
+                        bgColor='bg-transparent'
+                        textColor='text-muted'
+                        aria-label='Settings'
+                        className='!p-1 hover:text-indigo-600 duration-500'
+                    >
                         <Settings size={16}/>
                     </Button>
+                    {open ? (
+                        <div className='absolute bg-surface rounded-lg px-2 w-56 -translate-x-48 -translate-y-32 border boder-subtle'>
+                            <ul className='py-2'>
+                            <li className='relative !pb-2 border-b border-subtle'>
+                                <Button className='flex w-52 items-center justify-between  p-1 bg-transparent !text-muted text-xs hover:bg-accent-soft duration-500'>
+                                    <span>Profile</span> <CircleUser size={14}/>
+                                </Button>
+                            </li>
+                            <li className='relative !pt-2'>
+                                <Button
+                                onClick={() => signOut()}
+                                className='flex w-52 items-center justify-between p-1 bg-transparent !text-danger text-xs hover:bg-accent-soft duration-500'>
+                                    <span>Logout</span> <LogOut size={14}/>
+                                </Button>
+                            </li>
+                        </ul>
+                        </div>
+                    ) : null}
                 </div>
             </div>
         </aside>
