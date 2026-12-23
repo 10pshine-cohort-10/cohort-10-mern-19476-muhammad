@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route } from 'react-router-dom';
-import { ArchivePage, Dashboard, Ideas, Login, Personal, Pinned, Signup, Study, TrashPage, Work } from "./pages/index.js";
+import { ArchivePage, Dashboard, Ideas, Login, Personal, Pinned, Signup, Study, TrashPage, UserProfile, Work } from "./pages/index.js";
 import AuthLayout from './AuthLayout.jsx';
 
 const router = createBrowserRouter(
@@ -18,6 +18,7 @@ const router = createBrowserRouter(
         <Route path='personal' element={<Personal/>}/>
         <Route path='study' element={<Study/>}/>
         <Route path='ideas' element={<Ideas/>}/>
+        <Route path='user-profile' element={<UserProfile/>}/>
       </Route>
       <Route path='/' element={<AuthLayout/>}>
         <Route index element={<Login/>}/>

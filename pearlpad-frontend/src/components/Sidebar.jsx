@@ -65,6 +65,17 @@ function Sidebar() {
 
     useEffect(() => {
         fetchData();
+
+        const handleUserUpdated = (event) => {
+            const updated = event.detail;
+            if (!updated) return;
+            if (updated.first_name !== undefined) setFirstName(updated.first_name);
+            if (updated.last_name !== undefined) setLastName(updated.last_name);
+            if (updated.email !== undefined) setEmail(updated.email);
+        };
+
+        window.addEventListener('pearlpad:user-updated', handleUserUpdated);
+        return () => window.removeEventListener('pearlpad:user-updated', handleUserUpdated);
     }, []);
 
     const handleNewNoteClick = () => {
@@ -212,7 +223,13 @@ function Sidebar() {
                         <div className='absolute bg-surface rounded-lg px-2 w-56 -translate-x-48 -translate-y-32 border boder-subtle'>
                             <ul className='py-2'>
                             <li className='relative !pb-2 border-b border-subtle'>
-                                <Button className='flex w-52 items-center justify-between  p-1 bg-transparent !text-muted text-xs hover:bg-accent-soft duration-500'>
+                                <Button
+                                    onClick={() => {
+                                        setOpen(false);
+                                        navigate('/app/user-profile');
+                                    }}
+                                    className='flex w-52 items-center justify-between  p-1 bg-transparent !text-muted text-xs hover:bg-accent-soft duration-500'
+                                >
                                     <span>Profile</span> <CircleUser size={14}/>
                                 </Button>
                             </li>

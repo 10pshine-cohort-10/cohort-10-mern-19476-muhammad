@@ -18,7 +18,10 @@ import NoteFormModal from "./Modals/NoteFormModal.jsx";
 import ConfirmModal from "./Modals/ConfirmModal.jsx";
 import NoteViewModal from "./Modals/NoteViewModal.jsx";
 import Search from "./Search.jsx";
+import UserInfo from "./Profile/UserInfo.jsx";
+import UpdateUser from "./Profile/UpdateUser.jsx";
+import DeleteAccount from "./Profile/DeleteAccount.jsx";
 
 export {
-    Sidebar, Header, Logo, Button, Container, Note, NoteSkeleton, DashboardSkeleton, Input, LoginComponent, Image, SignupComponent, NothingHere, ErrorState, Modal, NoteEditor, NoteFormModal, ConfirmModal, NoteViewModal, Search
+    Sidebar, Header, Logo, Button, Container, Note, NoteSkeleton, DashboardSkeleton, Input, LoginComponent, Image, SignupComponent, NothingHere, ErrorState, Modal, NoteEditor, NoteFormModal, ConfirmModal, NoteViewModal, Search, UserInfo, UpdateUser, DeleteAccount
 };

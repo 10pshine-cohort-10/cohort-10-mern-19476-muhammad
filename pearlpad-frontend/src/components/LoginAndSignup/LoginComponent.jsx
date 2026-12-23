@@ -89,7 +89,7 @@ function LoginComponent() {
                     </div>
                 </div>
                 <div>
-                    <p className='text-xs mt-4 text-center'>
+                    {/* <p className='text-xs mt-4 text-center'>
                         <span>
                             <Button onClick={() => navigate('/dashboard')}
                                 bgColor='bg-none' textColor='text-accent'
@@ -98,7 +98,7 @@ function LoginComponent() {
                                     Forgot Passowrd?
                                 </Button>
                         </span>
-                    </p>
+                    </p> */}
                 </div>
                 <div className='flex items-center justify-center w-full'>
                     <div className='w-4/6'>
@@ -109,13 +109,13 @@ function LoginComponent() {
                             textColor='text-white'
                             className='mt-4 w-full hover:bg-accent-hover duration-500'
                         >
-                            {isSubmitting ? 'Loggin In...' : 'Log In'}
+                            {isSubmitting ? 'Logging In...' : 'Log In'}
                         </Button>
                         <p className='text-xs mt-4 text-center'>
                             Don't Have an Account?
                             <span>
                                 <Button
-                                    onClick={() => navigate('/dashboard')}
+                                    onClick={() => navigate('/signup')}
                                     bgColor='bg-none' textColor='text-accent'
                                     className='!py-0 !px-1 font-bold hover:text-indigo-800'
                                 >
