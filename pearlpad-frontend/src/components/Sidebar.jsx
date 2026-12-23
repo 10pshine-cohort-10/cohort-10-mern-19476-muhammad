@@ -2,7 +2,8 @@ import React from 'react';
 import Logo from './Logo';
 import Button from './Button';
 import { Plus, StickyNote, Pin, Archive, Trash, Dot, Settings } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useNotesModal } from '../context/NotesModalContext.jsx';
 
 const user = {
     first_name: 'Muhammad',
@@ -20,25 +21,39 @@ export const getInitials = (firstName = 'User', lastName = 'Name', email = 'user
     return email?.trim()?.[0]?.toUpperCase() || 'U';
 };
 
+const ROUTE_CATEGORY_MAP = {
+    '/app/work': 'Work',
+    '/app/personal': 'Personal',
+    '/app/study': 'Study',
+    '/app/ideas': 'Ideas'
+};
+
 function Sidebar() {
+    const location = useLocation();
+    const notesModal = useNotesModal();
+
+    const handleNewNoteClick = () => {
+        const currentCategory = ROUTE_CATEGORY_MAP[location.pathname] || 'Work';
+        notesModal?.openCreateModal(currentCategory);
+    };
     const navItems = [
         {
-            to: '/dashboard',
+            to: '/app/dashboard',
             label: 'All Notes',
             icon: <StickyNote size={16} />
         },
         {
-            to: '/pinned',
+            to: '/app/pinned',
             label: 'Pinned',
             icon: <Pin size={16}/>
         },
         {
-            to: '/archive',
+            to: '/app/archive',
             label: 'Archive',
             icon: <Archive size={16}/>
         },
         {
-            to: '/trash',
+            to: '/app/trash',
             label: 'Trash',
             icon: <Trash size={16}/>
         }
@@ -46,22 +61,22 @@ function Sidebar() {
 
     const tagItems = [
         {
-            to: '/work',
+            to: '/app/work',
             label: 'Work',
             icon: <Dot size={35} color="#4082fb" />
         },
         {
-            to: '/personal',
+            to: '/app/personal',
             label: 'Personal',
             icon: <Dot size={35} color='#29b667'/>
         },
         {
-            to:'/study',
+            to:'/app/study',
             label: 'Study',
             icon: <Dot size={35} color='#a558e9'/>
         },
         {
-            to: '/ideas',
+            to: '/app/ideas',
             label: 'Ideas',
             icon: <Dot size={35} color='#f4b228'/>
         }
@@ -76,7 +91,13 @@ function Sidebar() {
             </div>
             {/* Navigation Menu*/}
             <div className='pt-6'>
-                <Button className='text-sm w-full font-sans flex items-center justify-center gap-1 hover:bg-accent-hover transition-colors duration-500'><Plus size={16}/>New Note</Button>
+                <Button
+                    type='button'
+                    onClick={handleNewNoteClick}
+                    className='text-sm w-full font-sans flex items-center justify-center gap-1 hover:bg-accent-hover transition-colors duration-500'
+                >
+                    <Plus size={16}/>New Note
+                </Button>
                 <ul className='mt-5 flex flex-col gap-1'>
                     {navItems.map((item) => (
                         <li key={item.to}>

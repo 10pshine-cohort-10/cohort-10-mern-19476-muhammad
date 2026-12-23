@@ -29,3 +29,22 @@ export const setBgColor = (cat) => {
             return 'bg-purple-100';
     };
 };
+
+
+export const delay = (d) =>{
+    return new Promise((res, rej) => {
+        setTimeout(() => {
+            res()
+        }, d * 1000)
+    });
+};
+
+export const normalizeName = (name) => {
+    const normalizedName = name[0].toUpperCase() + name.slice(1);
+    return normalizedName;
+};
+
+export const normalizedDate = (date) => {
+    const d = new Date(date);
+    return d.toLocaleDateString();
+};

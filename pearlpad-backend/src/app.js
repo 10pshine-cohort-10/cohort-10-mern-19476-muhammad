@@ -7,10 +7,19 @@ import { errorHandler } from './middlewares/errorHandler.js';
 import { logger } from './config/logger.config.js';
 import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.route.js';
+import notesRouter from './routes/notes.route.js';
+import cors from 'cors';
 
 dotenv.config();
 
 const app = express();
+
+app.use(cors({
+    origin: process.env.CORS_ORIGIN,
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+}));
 
 app.use(httpLogger);
 app.use(cookieParser());
@@ -23,6 +32,7 @@ app.get('/', (req, res) => {
 //All app routes will be initiated over here
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/notes', notesRouter);
 
 app.use((req, res, next) => {
     const safePath = req.originalUrl.split('?')[0];
