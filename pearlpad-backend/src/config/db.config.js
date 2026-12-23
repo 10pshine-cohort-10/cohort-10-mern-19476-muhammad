@@ -2,6 +2,7 @@ import pg from 'pg';
 import dotenv from 'dotenv';
 import { createUserTable } from '../modules/users/user.entity.js';
 import { createTokenTable } from '../modules/tokenization/jwt.entity.js';
+import { createNotesTable } from '../modules/notes/notes.entity.js';
 import { logger } from './logger.config.js';
 
 dotenv.config();
@@ -24,6 +25,7 @@ export const initDB = async () => {
     try {
         await pool.query(createUserTable);
         await pool.query(createTokenTable);
+        await pool.query(createNotesTable);
 
         logger.info('Tables initialized');
     } catch (error) {
