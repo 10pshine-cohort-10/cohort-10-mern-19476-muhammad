@@ -2,9 +2,10 @@ import { Lightbulb } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NothingHere, Note, ErrorState } from '../components';
 import api from '../config/axios.config.js';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions';
 import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function Ideas() {
     const [notes, setNotes] = useState([]);
@@ -15,6 +16,8 @@ function Ideas() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -76,7 +79,19 @@ function Ideas() {
                 text='Jot down rough concepts, brainstorms, and midnight ideas before they fade.'
             />
         );
-    }
+    };
+
+    const matchedIdeasNotes = filterNotesByTitle(isIdeas, searchQuery);
+
+    if (matchedIdeasNotes.length === 0) {
+        return (
+            <NothingHere
+                heading='Spark Board'
+                nothing='Not Found'
+                text={`No Idea notes starting with "${searchQuery.trim()}" were found.`}
+            />
+        );
+    };
 
     return (
         <>
@@ -87,7 +102,7 @@ function Ideas() {
             <div>
                 <h6 className='text-xs text-muted flex gap-2'><Lightbulb size={14} />IDEAS</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {isIdeas.map((note) => (
+                    {matchedIdeasNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}

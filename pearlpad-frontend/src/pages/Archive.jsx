@@ -2,9 +2,10 @@ import { Archive } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NothingHere, Note, ErrorState } from '../components';
 import api from '../config/axios.config.js';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions';
 import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function ArchivePage() {
     const [notes, setNotes] = useState([]);
@@ -15,6 +16,8 @@ function ArchivePage() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -64,11 +67,11 @@ function ArchivePage() {
         return <ErrorState heading='The Vault' message={error} onRetry={() => fetchData(true)} />;
     }
 
-    const archived = notes.filter(
+    const isArchived = notes.filter(
         (note) => note.is_archived === true && note.is_trash === false && note.is_pinned === false
     );
 
-    if (archived.length === 0) {
+    if (isArchived.length === 0) {
         return (
             <NothingHere
                 heading='The Vault'
@@ -76,7 +79,19 @@ function ArchivePage() {
                 text='Archive finished notes to keep your workspace clean without deleting them.'
             />
         );
-    }
+    };
+
+    const matchedArchiveNotes = filterNotesByTitle(isArchived, searchQuery);
+
+    if (matchedArchiveNotes.length === 0) {
+        return (
+            <NothingHere
+                heading='The Vault'
+                nothing='Not Found'
+                text={`No Archived notes starting with "${searchQuery.trim()}" were found.`}
+            />
+        );
+    };
 
     return (
         <>
@@ -87,7 +102,7 @@ function ArchivePage() {
             <div>
                 <h6 className='text-xs text-muted flex gap-2'><Archive size={14} />ARCHIVED</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {archived.map((note) => (
+                    {matchedArchiveNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}

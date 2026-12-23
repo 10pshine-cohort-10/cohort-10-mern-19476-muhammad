@@ -1,9 +1,10 @@
 import { Note, DashboardSkeleton, NothingHere, ErrorState } from '../components';
 import { Pin, StickyNote } from 'lucide-react';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../config/axios.config';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function Dashboard() {
     const [user_name, setUserName] = useState('User');
@@ -15,6 +16,8 @@ function Dashboard() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -99,7 +102,19 @@ function Dashboard() {
                 text='Create your first note to capture thoughts, plans, and ideas.'
             />
         );
-    }
+    };
+
+    const matchedNotes = filterNotesByTitle(activeNotes, searchQuery);
+
+    if(matchedNotes.length === 0) {
+        return (
+            <NothingHere
+                heading={`Welcome Back ${user_name}`}
+                nothing='Not Found'
+                text={`No notes starting with "${searchQuery.trim()}" were found.`}
+            />
+        );
+    };
 
     const isPinned = activeNotes.filter((note) => note.is_pinned === true);
 
@@ -131,7 +146,7 @@ function Dashboard() {
             <div className='mt-5'>
                 <h6 className='text-xs text-muted flex gap-2'><StickyNote size={14} />ALL NOTES</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {activeNotes.map((note) => (
+                    {matchedNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}
