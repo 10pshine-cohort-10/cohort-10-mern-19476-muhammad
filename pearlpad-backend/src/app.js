@@ -7,10 +7,18 @@ import { errorHandler } from './middlewares/errorHandler.js';
 import { logger } from './config/logger.config.js';
 import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.route.js';
+import cors from 'cors';
 
 dotenv.config();
 
 const app = express();
+
+app.use(cors({
+    origin: process.env.CORS_ORIGIN,
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
+}));
 
 app.use(httpLogger);
 app.use(cookieParser());
