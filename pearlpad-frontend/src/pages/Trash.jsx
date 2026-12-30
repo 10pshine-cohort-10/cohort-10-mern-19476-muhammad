@@ -2,9 +2,10 @@ import { Trash } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NothingHere, Note, ErrorState } from '../components';
 import api from '../config/axios.config.js';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions';
 import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function TrashPage() {
     const [notes, setNotes] = useState([]);
@@ -15,6 +16,8 @@ function TrashPage() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -64,9 +67,9 @@ function TrashPage() {
         return <ErrorState heading='Recently Deleted' message={error} onRetry={() => fetchData(true)} />;
     }
 
-    const trash = notes.filter((note) => note.is_trash === true);
+    const isTrash = notes.filter((note) => note.is_trash === true);
 
-    if (trash.length === 0) {
+    if (isTrash.length === 0) {
         return (
             <NothingHere
                 heading='Recently Deleted'
@@ -74,7 +77,19 @@ function TrashPage() {
                 text="Deleted notes show up here before they're removed permanently."
             />
         );
-    }
+    };
+
+    const matchedTrashNotes = filterNotesByTitle(isTrash, searchQuery);
+
+    if (matchedTrashNotes.length === 0) {
+    return (
+        <NothingHere
+            heading='Recently Deleted'
+            nothing='Not Found'
+            text={`No Trash notes starting with "${searchQuery.trim()}" were found.`}
+        />
+    );
+}
 
     return (
         <>
@@ -85,7 +100,7 @@ function TrashPage() {
             <div>
                 <h6 className='text-xs text-muted flex gap-2'><Trash size={14} />TRASH</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {trash.map((note) => (
+                    {matchedTrashNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}

@@ -2,9 +2,10 @@ import { NotepadText } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NothingHere, Note, ErrorState } from '../components/index.js';
 import api from '../config/axios.config.js';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions.js';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions.js';
 import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function Study() {
     const [notes, setNotes] = useState([]);
@@ -15,6 +16,8 @@ function Study() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -64,11 +67,11 @@ function Study() {
         return <ErrorState heading='Learning Lab' message={error} onRetry={() => fetchData(true)} />;
     }
 
-    const study = notes.filter(
+    const isStudy = notes.filter(
         (note) => note.category === 'Study' && note.is_archived === false && note.is_trash === false
     );
 
-    if (study.length === 0) {
+    if (isStudy.length === 0) {
         return (
             <NothingHere
                 heading='Learning Lab'
@@ -76,7 +79,19 @@ function Study() {
                 text='Save lecture summaries, code snippets, and study guides here.'
             />
         );
-    }
+    };
+
+    const matchedStudyNotes = filterNotesByTitle(isStudy, searchQuery);
+
+    if (matchedStudyNotes.length === 0) {
+        return (
+            <NothingHere
+                heading='Learning Lab'
+                nothing='Not Found'
+                text={`No Personal notes starting with "${searchQuery.trim()}" were found.`}
+            />
+        );
+    };
 
     return (
         <>
@@ -87,7 +102,7 @@ function Study() {
             <div>
                 <h6 className='text-xs text-muted flex gap-2'><NotepadText size={14} />STUDY</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {study.map((note) => (
+                    {matchedStudyNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}

@@ -2,9 +2,10 @@ import { BriefcaseBusiness } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NothingHere, Note, ErrorState } from '../components';
 import api from '../config/axios.config.js';
-import { normalizedDate, setBgColor, setTextColor } from '../common/functions';
+import { filterNotesByTitle, normalizedDate, setBgColor, setTextColor } from '../common/functions';
 import ArchiveSkeleton from '../components/Notes/ArchiveSkeleton.jsx';
 import { useNotesModal } from '../context/NotesModalContext.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 function Work() {
     const [notes, setNotes] = useState([]);
@@ -15,6 +16,8 @@ function Work() {
     const activeAbortRef = useRef(null);
     const notesModal = useNotesModal();
     const refreshVersion = notesModal?.refreshVersion ?? 0;
+
+    const { searchQuery = '' } = useOutletContext() || {};
 
     const fetchData = useCallback(async (showSkeleton = false) => {
         const requestId = ++latestRequestIdRef.current;
@@ -76,7 +79,19 @@ function Work() {
                 text='Capture meeting takeaways, tasks, and project plans here.'
             />
         );
-    }
+    };
+
+    const matchedWorkNotes = filterNotesByTitle(isWork, searchQuery);
+
+    if (matchedWorkNotes.length === 0) {
+        return (
+            <NothingHere
+                heading='Work & Projects'
+                nothing='Not Found'
+                text={`No Work notes starting with "${searchQuery.trim()}" were found.`}
+            />
+        );
+    };
 
     return (
         <>
@@ -87,7 +102,7 @@ function Work() {
             <div>
                 <h6 className='text-xs text-muted flex gap-2'><BriefcaseBusiness size={14} />WORK</h6>
                 <div className='grid grid-cols-3 gap-3 mt-3 mb-5'>
-                    {isWork.map((note) => (
+                    {matchedWorkNotes.map((note) => (
                         <Note
                             key={note.id}
                             note={note}

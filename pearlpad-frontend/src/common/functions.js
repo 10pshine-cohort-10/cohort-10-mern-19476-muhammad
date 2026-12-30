@@ -48,3 +48,12 @@ export const normalizedDate = (date) => {
     const d = new Date(date);
     return d.toLocaleDateString();
 };
+
+export const filterNotesByTitle = (notes = [], searchQuery = '') => {
+    const query = searchQuery.trim().toLocaleLowerCase();
+    if(!query) return notes;
+
+    return notes.filter((note) => 
+        (note?.title ?? '').trim().toLocaleLowerCase().startsWith(query)
+    );
+};
