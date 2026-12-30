@@ -23,22 +23,22 @@ export const getInitials = (firstName = 'User', lastName = 'Name', email = 'user
 function Sidebar() {
     const navItems = [
         {
-            to: '/dashboard',
+            to: '/app/dashboard',
             label: 'All Notes',
             icon: <StickyNote size={16} />
         },
         {
-            to: '/pinned',
+            to: '/app/pinned',
             label: 'Pinned',
             icon: <Pin size={16}/>
         },
         {
-            to: '/archive',
+            to: '/app/archive',
             label: 'Archive',
             icon: <Archive size={16}/>
         },
         {
-            to: '/trash',
+            to: '/app/trash',
             label: 'Trash',
             icon: <Trash size={16}/>
         }
@@ -46,22 +46,22 @@ function Sidebar() {
 
     const tagItems = [
         {
-            to: '/work',
+            to: '/app/work',
             label: 'Work',
             icon: <Dot size={35} color="#4082fb" />
         },
         {
-            to: '/personal',
+            to: '/app/personal',
             label: 'Personal',
             icon: <Dot size={35} color='#29b667'/>
         },
         {
-            to:'/study',
+            to:'/app/study',
             label: 'Study',
             icon: <Dot size={35} color='#a558e9'/>
         },
         {
-            to: '/ideas',
+            to: '/app/ideas',
             label: 'Ideas',
             icon: <Dot size={35} color='#f4b228'/>
         }
