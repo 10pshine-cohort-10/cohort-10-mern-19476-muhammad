@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route } from 'react-router-dom';
-import { Dashboard, Login } from "./pages/index.js";
+import { Dashboard, Login, Signup } from "./pages/index.js";
 import AuthLayout from './AuthLayout.jsx';
 
 const router = createBrowserRouter(
@@ -21,6 +21,7 @@ const router = createBrowserRouter(
       </Route>
       <Route path='/' element={<AuthLayout/>}>
         <Route index element={<Login/>}/>
+        <Route path='/signup' element={<Signup/>}/>
       </Route>
     </>
   )
