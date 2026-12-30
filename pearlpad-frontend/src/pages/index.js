@@ -8,7 +8,8 @@ import Study from "./Study.jsx";
 import Personal from "./Personal.jsx";
 import Work from "./Work.jsx";
 import Ideas from "./Ideas.jsx";
+import UserProfile from "./UserProfile.jsx";
 
 export {
-    Dashboard, Login, Signup, ArchivePage, Pinned, TrashPage, Study, Personal, Work, Ideas
+    Dashboard, Login, Signup, ArchivePage, Pinned, TrashPage, Study, Personal, Work, Ideas, UserProfile
 };
